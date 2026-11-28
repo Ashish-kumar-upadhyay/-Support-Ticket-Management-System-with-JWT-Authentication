@@ -333,7 +333,7 @@ function App() {
   if (!user || !session?.token) return <AuthScreen onAuth={saveSession} />;
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell${isAdmin ? " admin-shell" : ""}`}>
       <aside className="sidebar">
         <a className="sidebar-brand" href="#" onClick={(event) => event.preventDefault()}><span className="brand-icon"><LifeBuoy size={19} /></span> relay<span className="brand-period">.</span></a>
         <div className="workspace-switch"><span className="workspace-mark">N</span><span className="workspace-name"><strong>Northstar Studio</strong><small>{isAdmin ? "Support workspace" : "Customer workspace"}</small></span><ChevronDown size={15} /></div>
