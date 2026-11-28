@@ -8,12 +8,19 @@ const adminRoutes = require("./routes/adminRoutes");
 const { notFound, errorHandler } = require("./middleware/errorHandler");
 
 const app = express();
+const configuredOrigins = process.env.CLIENT_URL || "http://localhost:5173";
+const allowedOrigins = new Set([
+  ...configuredOrigins.split(",").map((origin) => origin.trim()).filter(Boolean),
+  "https://frontend-dsfu.vercel.app",
+]);
 
 app.disable("x-powered-by");
 app.use(helmet());
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: (origin, callback) => {
+      callback(null, !origin || allowedOrigins.has(origin));
+    },
   }),
 );
 app.use(express.json({ limit: "20kb" }));

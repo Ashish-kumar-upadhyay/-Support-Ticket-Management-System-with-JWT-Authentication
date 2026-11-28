@@ -27,7 +27,7 @@ A full-stack support ticket system with a REST API, MongoDB persistence, JWT aut
    npm run dev
    ```
 
-5. Open the Vite URL (normally `http://localhost:5173`). Configure `CLIENT_URL` in the backend if the frontend uses a different origin.
+5. Open the Vite URL (normally `http://localhost:5173`). Configure `CLIENT_URL` in the backend if the frontend uses a different origin. Multiple allowed origins can be comma-separated.
 
 The admin seed runs when the API starts. Registration always creates a regular user; it cannot assign the admin role.
 
@@ -74,7 +74,7 @@ Ticket categories: `technical`, `billing`, `account`, `general`. Priorities: `lo
 
 ## Configuration
 
-Backend settings are in `backend/.env`; frontend API origin can be set with `frontend/.env` as `VITE_API_URL` (defaults to `http://localhost:5000/api`). See each `.env.example`.
+Backend settings are in `backend/.env`; `CLIENT_URL` accepts a comma-separated list of allowed frontend origins. The deployed frontend at `https://frontend-dsfu.vercel.app` is also allowed. The frontend API origin can be set with `frontend/.env` as `VITE_API_URL` (defaults to `http://localhost:5000/api`). See each `.env.example`.
 
 ## Production notes
 
